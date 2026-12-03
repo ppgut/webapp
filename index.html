@@ -1,209 +1,33 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Santa's Secret Gift Exchange</title>
-<style>
-:root{color-scheme:light;--ink:#17231f;--muted:#66736d;--line:#dce5df;--paper:#f6f8f5;--card:#fff;--green:#176b4b;--green2:#e8f3ed;--red:#a63232;--redbg:#fff0ef;--gold:#a46b16}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-main{max-width:980px;margin:0 auto;padding:36px 22px 64px}
-header{margin-bottom:26px}h1{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0 0 9px;letter-spacing:-1.2px}
-header p{color:var(--muted);margin:0;max-width:680px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 5px 20px #193b2910}
-h2{font-size:18px;margin:0 0 6px} .sub{color:var(--muted);font-size:13px;margin:0 0 17px}
-label{font-weight:650;font-size:13px;display:block;margin-bottom:6px}
-textarea,input,select{font:inherit;color:var(--ink);border:1px solid #cbd7cf;border-radius:9px;background:#fff;padding:10px 11px;width:100%;outline:none}
-textarea:focus,input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px #176b4b18}
-textarea{min-height:128px;resize:vertical}
-.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
-button{border:0;border-radius:9px;padding:11px 16px;font:650 14px system-ui;cursor:pointer}
-.primary{background:var(--green);color:white}.secondary{background:var(--green2);color:var(--green)}.plain{background:#eef1ee;color:#34443b}.danger{background:var(--redbg);color:var(--red)}
-button:disabled{opacity:.45;cursor:not-allowed}
-.help{font-size:12px;color:var(--muted);margin-top:7px}
-.error{display:none;background:var(--redbg);color:var(--red);border:1px solid #f0c9c6;border-radius:9px;padding:10px 12px;margin-top:12px;font-size:13px}
-.notice{display:none;background:var(--green2);color:#20563e;border-radius:9px;padding:10px 12px;margin-top:12px;font-size:13px}
-.people-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:16px}
-.person{border:1px solid var(--line);border-radius:11px;padding:12px;background:#fcfdfc;display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,1fr);gap:10px;align-items:center}
-.person strong{overflow-wrap:anywhere}.person select{font-size:13px;padding:8px}
-.options{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px}
-.check{display:flex;align-items:center;gap:8px;font-size:13px;color:#3e4c44}.check input{width:auto;accent-color:var(--green)}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.result-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.results{display:none}.result-list{margin-top:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.result-row{display:grid;grid-template-columns:1fr 30px 1fr;gap:10px;align-items:center;padding:12px 15px;border-bottom:1px solid var(--line)}
-.result-row:last-child{border-bottom:0}.result-row span:nth-child(2){color:var(--muted);text-align:center}
-.result-row strong{overflow-wrap:anywhere}.result-row .to{text-align:right}
-.small{font-size:12px;color:var(--muted)}
-.footer-note{font-size:12px;color:var(--muted);margin-top:13px}
-@media(max-width:560px){main{padding:25px 14px 45px}.panel{padding:17px}.person{grid-template-columns:1fr}.result-row{grid-template-columns:1fr 22px 1fr;padding:11px}.actions button{flex:1}}
-@media print{body{background:white}main{max-width:none;padding:0}.panel:not(.results){display:none!important}.results{display:block!important}.result-head button,.footer-note{display:none}.result-list{border:1px solid #bbb}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A collection of simple browser-based tools.">
+  <title>Webapp</title>
+  <style>
+    :root{color-scheme:light;--ink:#17231f;--muted:#66736d;--line:#dce5df;--paper:#f6f8f5;--card:#fff;--green:#176b4b;--green2:#e8f3ed}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    main{max-width:900px;margin:0 auto;padding:52px 22px 72px}header{margin-bottom:30px}h1{font-size:clamp(34px,6vw,48px);line-height:1.1;letter-spacing:-1.4px;margin:0 0 12px}header p{max-width:640px;color:var(--muted);margin:0}
+    .tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.tool{display:block;padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:inherit;text-decoration:none;box-shadow:0 5px 20px #193b2910;transition:transform .15s,border-color .15s}.tool:hover,.tool:focus-visible{transform:translateY(-2px);border-color:var(--green);outline:none}.tool h2{margin:0 0 7px;font-size:20px}.tool p{margin:0;color:var(--muted)}.arrow{display:inline-block;margin-top:18px;color:var(--green);font-weight:650}
+    footer{margin-top:30px;color:var(--muted);font-size:13px}
+  </style>
 </head>
 <body>
-<main>
-<header>
-<h1>Santa's Secret Gift Exchange</h1>
-<p>Add everyone taking part, choose any assignments that must stay fixed, then draw the remaining matches. Everyone gives one gift and receives one gift.</p>
-</header>
-
-<section class="panel">
-<h2>1. Add participants</h2>
-<p class="sub">Enter one name per line. Names must be unique (case-insensitive).</p>
-<label for="names">Participant names</label>
-<textarea id="names" spellcheck="false" placeholder="Alex&#10;Jamie&#10;Morgan&#10;Riley"></textarea>
-<div class="row" style="margin-top:10px">
-<button class="secondary" id="load">Update participants</button>
-<span class="small" id="count">0 participants</span>
-</div>
-<div class="error" id="nameError" role="alert"></div>
-</section>
-
-<section class="panel">
-<h2>2. Set any fixed assignments</h2>
-<p class="sub">Choose a recipient for people whose assignment is already decided. Leave “Random” for the draw to choose. A recipient can only be selected once.</p>
-<div id="assignments" class="people-list"><p class="small">Add at least two participants to configure assignments.</p></div>
-<div class="options">
-<label class="check"><input type="checkbox" id="noSwap"> Avoid two-person swaps (A gives to B and B gives to A)</label>
-</div>
-<p class="help">Rules: nobody can draw themselves; each person gives to exactly one person; each person receives from exactly one person. Longer circles are allowed.</p>
-<div class="error" id="assignmentError" role="alert"></div>
-<div class="actions">
-<button class="primary" id="draw">Make random assignments</button>
-<button class="plain" id="reset">Clear fixed choices</button>
-</div>
-</section>
-
-<section class="panel results" id="results">
-<div class="result-head">
-<div><h2>3. Gift assignments</h2><p class="sub" style="margin:3px 0 0">Each row shows who gives a gift to whom.</p></div>
-<div class="row" style="flex:0 0 auto">
-<button class="secondary" id="copy">Copy list</button>
-<button class="plain" id="print">Print</button>
-</div>
-</div>
-<div class="result-list" id="resultList"></div>
-<p class="footer-note">Keep the list private if participants should not see everyone else's assignment.</p>
-</section>
-</main>
-<script>
-(() => {
- const $ = id => document.getElementById(id);
- let people = [];
- let lastPairs = [];
- const norm = s => s.trim().toLocaleLowerCase();
- function showError(id, msg){const el=$(id);el.textContent=msg;el.style.display=msg?'block':'none';}
- function hideResults(){ $('results').style.display='none'; lastPairs=[]; }
- function parseNames(){
-   const raw=$('names').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-   const seen=new Set(), dup=[];
-   for(const name of raw){const k=norm(name);if(seen.has(k))dup.push(name);seen.add(k);}
-   if(dup.length){showError('nameError','Duplicate participant name(s): '+[...new Set(dup)].join(', ')+'. Names must be unique.');return null;}
-   if(raw.length<2){showError('nameError','Add at least two participants.');return null;}
-   showError('nameError','');return raw;
- }
- function renderPeople(){
-   hideResults(); showError('assignmentError','');
-   const parsed=parseNames();
-   if(!parsed){$('assignments').innerHTML='<p class="small">Fix the participant list to continue.</p>';return;}
-   people=parsed;
-   $('count').textContent=people.length+' participants';
-   $('assignments').innerHTML='';
-   people.forEach((name,i)=>{
-     const wrap=document.createElement('div');wrap.className='person';
-     const strong=document.createElement('strong');strong.textContent=name;
-     const select=document.createElement('select');select.dataset.giver=String(i);select.setAttribute('aria-label','Recipient for '+name);
-     const random=document.createElement('option');random.value='';random.textContent='Random';select.append(random);
-     people.forEach((recipient,j)=>{if(i===j)return;const opt=document.createElement('option');opt.value=String(j);opt.textContent=recipient;select.append(opt);});
-     wrap.append(strong,select);$('assignments').append(wrap);
-   });
- }
- function getFixed(){
-   const fixed=new Map(), recipientToGiver=new Map();
-   for(const sel of $('assignments').querySelectorAll('select')){
-     if(sel.value==='')continue;
-     const giver=Number(sel.dataset.giver), recipient=Number(sel.value);
-     if(giver===recipient)throw Error('A participant cannot give a gift to themselves.');
-     if(recipientToGiver.has(recipient)){
-       throw Error(people[recipient]+' is selected by more than one giver ('+people[recipientToGiver.get(recipient)]+' and '+people[giver]+'). Each person can receive only one gift.');
-     }
-     fixed.set(giver,recipient);recipientToGiver.set(recipient,giver);
-   }
-   return fixed;
- }
- // Randomized backtracking finds a one-to-one derangement consistent with all fixed edges.
- function solve(fixed,avoidSwap){
-   const n=people.length, assignment=Array(n).fill(-1), used=new Set();
-   for(const [giver,recipient] of fixed){assignment[giver]=recipient;used.add(recipient);}
-   // Early reject a fixed reciprocal pair when that option is enabled.
-   if(avoidSwap)for(const [a,b] of fixed)if(fixed.has(b)&&fixed.get(b)===a)return null;
-   const remaining=Array.from({length:n},(_,i)=>i).filter(i=>!fixed.has(i));
-   function search(){
-     if(remaining.every(i=>assignment[i]!==-1))return true;
-     // Pick the unassigned giver with the fewest currently legal recipients.
-     let chosen=-1, candidates=null;
-     for(const giver of remaining){
-       if(assignment[giver]!==-1)continue;
-       const opts=[];
-       for(let r=0;r<n;r++){
-         if(r===giver||used.has(r))continue;
-         if(avoidSwap && assignment[r]===giver)continue;
-         // If this giver is assigned to r, a fixed/assigned r->giver would be a forbidden swap.
-         if(avoidSwap && assignment[r]===giver)continue;
-         opts.push(r);
-       }
-       if(!candidates||opts.length<candidates.length){chosen=giver;candidates=opts;}
-       if(opts.length===0)return false;
-     }
-     for(let i=candidates.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[candidates[i],candidates[j]]=[candidates[j],candidates[i]];}
-     for(const recipient of candidates){
-       // A two-person swap is also prevented when the recipient is already assigned to this giver.
-       if(avoidSwap && assignment[recipient]===chosen)continue;
-       assignment[chosen]=recipient;used.add(recipient);
-       if(search())return true;
-       used.delete(recipient);assignment[chosen]=-1;
-     }
-     return false;
-   }
-   return search()?assignment:null;
- }
- function draw(){
-   showError('assignmentError','');hideResults();
-   const parsed=parseNames();if(!parsed)return;
-   if(parsed.length!==people.length||parsed.some((x,i)=>x!==people[i]))renderPeople();
-   try{
-     const fixed=getFixed(), solution=solve(fixed,$('noSwap').checked);
-     if(!solution){
-       showError('assignmentError',$('noSwap').checked
-         ? 'No valid draw exists with these fixed choices and the “avoid two-person swaps” rule. Change a fixed recipient or turn that rule off.'
-         : 'No valid draw exists with these fixed choices. Change one or more fixed recipients.');
-       return;
-     }
-     lastPairs=solution.map((r,g)=>({giver:people[g],recipient:people[r]}));
-     const list=$('resultList');list.innerHTML='';
-     lastPairs.forEach(pair=>{
-       const row=document.createElement('div');row.className='result-row';
-       const giver=document.createElement('strong');giver.textContent=pair.giver;
-       const arrow=document.createElement('span');arrow.textContent='→';
-       const recipient=document.createElement('strong');recipient.className='to';recipient.textContent=pair.recipient;
-       row.append(giver,arrow,recipient);list.append(row);
-     });
-     $('results').style.display='block';
-     $('results').scrollIntoView({behavior:'smooth',block:'start'});
-   }catch(e){showError('assignmentError',e.message);}
- }
- $('load').addEventListener('click',renderPeople);
- $('names').addEventListener('input',()=>{showError('nameError','');hideResults();});
- $('draw').addEventListener('click',draw);
- $('reset').addEventListener('click',()=>{document.querySelectorAll('#assignments select').forEach(s=>s.value='');showError('assignmentError','');hideResults();});
- $('copy').addEventListener('click',async()=>{
-   if(!lastPairs.length)return;
-   const text=lastPairs.map(p=>p.giver+' → '+p.recipient).join('\n');
-   try{await navigator.clipboard.writeText(text);$('copy').textContent='Copied';setTimeout(()=>$('copy').textContent='Copy list',1600);}
-   catch{$('copy').textContent='Copy unavailable';}
- });
- $('print').addEventListener('click',()=>window.print());
-})();
-</script>
+  <main>
+    <header>
+      <h1>Webapp</h1>
+      <p>A growing collection of small, useful tools. Choose one to get started.</p>
+    </header>
+    <nav class="tools" aria-label="Available tools">
+      <a class="tool" href="./gift-exchange/">
+        <h2>Santa's Secret Gift Exchange</h2>
+        <p>Organize a gift exchange with random assignments and optional fixed matches.</p>
+        <span class="arrow">Open gift exchange →</span>
+      </a>
+      <!-- Add future tools here as additional cards. -->
+    </nav>
+    <footer>More tools will be added over time.</footer>
+  </main>
 </body>
 </html>
