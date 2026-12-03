@@ -3,31 +3,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Zestaw prostych narzędzi działających w przeglądarce.">
-  <title>Aplikacje</title>
+  <meta name="description" content="Proste narzędzia online — wybierz aplikację z menu.">
+  <title>Narzędzia</title>
   <style>
-    :root{color-scheme:light;--ink:#17231f;--muted:#66736d;--line:#dce5df;--paper:#f6f8f5;--card:#fff;--green:#176b4b}
+    :root{color-scheme:light;--ink:#17231f;--muted:#66736d;--line:#dce5df;--paper:#f6f8f5;--card:#fff;--green:#176b4b;--green2:#e8f3ed}
     *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
     main{max-width:900px;margin:0 auto;padding:52px 22px 72px}header{margin-bottom:30px}h1{font-size:clamp(34px,6vw,48px);line-height:1.1;letter-spacing:-1.4px;margin:0 0 12px}header p{max-width:640px;color:var(--muted);margin:0}
-    .tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.tool{display:block;padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:inherit;text-decoration:none;box-shadow:0 5px 20px #193b2910;transition:transform .15s,border-color .15s}.tool:hover,.tool:focus-visible{transform:translateY(-2px);border-color:var(--green);outline:none}.tool h2{margin:0 0 7px;font-size:20px}.tool p{margin:0;color:var(--muted)}.arrow{display:inline-block;margin-top:18px;color:var(--green);font-weight:650}
+    .menu{position:relative;display:inline-block}.menu-button{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:10px;padding:12px 16px;background:var(--green);color:white;font:650 15px system-ui;cursor:pointer}.menu-button:hover{background:#12583e}.menu-button:focus-visible,.menu a:focus-visible{outline:3px solid #a6d6bc;outline-offset:3px}.chevron{width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-5px;transition:transform .15s}.menu-button[aria-expanded="true"] .chevron{transform:rotate(225deg);margin-top:5px}
+    .menu-list{position:absolute;z-index:2;top:calc(100% + 8px);left:0;min-width:250px;margin:0;padding:7px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px #193b291a}.menu-list[hidden]{display:none}.menu-list a{display:block;padding:11px 12px;border-radius:8px;color:var(--ink);font-weight:600;text-decoration:none}.menu-list a:hover,.menu-list a:focus-visible{background:var(--green2);color:var(--green);outline:none}
     footer{margin-top:30px;color:var(--muted);font-size:13px}
   </style>
 </head>
 <body>
   <main>
     <header>
-      <h1>Aplikacje</h1>
-      <p>Rośnie kolekcja małych, praktycznych narzędzi. Wybierz jedną z dostępnych aplikacji.</p>
+      <h1>Narzędzia</h1>
+      <p>Wybierz narzędzie z menu. Kolejne aplikacje będą pojawiać się na tej liście.</p>
     </header>
-    <nav class="tools" aria-label="Dostępne narzędzia">
-      <a class="tool" href="./gift-exchange/">
-        <h2>Tajemniczy Mikołaj</h2>
-        <p>Zorganizuj losowanie prezentów z możliwością ustawienia stałych przypisań.</p>
-        <span class="arrow">Otwórz losowanie →</span>
-      </a>
-      <!-- Kolejne narzędzia można dodawać jako dodatkowe kafelki. -->
+    <nav class="menu" aria-label="Nawigacja po narzędziach">
+      <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="menuList">
+        Menu <span class="chevron" aria-hidden="true"></span>
+      </button>
+      <ul class="menu-list" id="menuList" hidden>
+        <li><a href="./gift-exchange/">Losowanie prezentów</a></li>
+      </ul>
     </nav>
-    <footer>W przyszłości pojawią się kolejne narzędzia.</footer>
+    <footer>Więcej narzędzi już wkrótce.</footer>
   </main>
+  <script>
+    (() => {
+      const button = document.getElementById('menuButton');
+      const list = document.getElementById('menuList');
+      function setOpen(open) {
+        button.setAttribute('aria-expanded', String(open));
+        list.hidden = !open;
+      }
+      button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+      document.addEventListener('click', event => {
+        if (!event.target.closest('.menu')) setOpen(false);
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          setOpen(false);
+          button.focus();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
