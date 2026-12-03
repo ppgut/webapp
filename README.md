@@ -1,11 +1,11 @@
-# Webapp
+# Aplikacje
 
-A growing collection of small, browser-based tools. The home page links to each tool, with individual tools kept in their own subdirectories so more can be added over time.
+Zestaw małych narzędzi działających bezpośrednio w przeglądarce. Strona główna prowadzi do poszczególnych narzędzi, a każde z nich znajduje się w osobnym katalogu, co ułatwia dodawanie kolejnych aplikacji.
 
-## Available tools
+## Dostępne narzędzia
 
-- [Santa's Secret Gift Exchange](./gift-exchange/): organize a gift exchange with optional fixed assignments and randomized matches.
+- [Tajemniczy Mikołaj](./gift-exchange/): zorganizuj losowanie prezentów z opcjonalnymi stałymi przypisaniami i losowymi parami.
 
-## Development
+## Rozwój
 
-This is a static site with no build step or external dependencies. Open `index.html` in a browser or serve the repository with any static web server. When adding a tool, create a new subdirectory with an `index.html` page and add a link card to the home page.
+To statyczna aplikacja bez procesu kompilacji i zewnętrznych zależności. Otwórz plik `index.html` w przeglądarce lub uruchom repozytorium za pomocą dowolnego serwera statycznego. Dodając nowe narzędzie, utwórz osobny katalog z plikiem `index.html` i dodaj kafelek linkujący do niego na stronie głównej.
